@@ -64,9 +64,7 @@ const ROLES = [
     permissions: ["users:read"],
   },
 ];
-// TODO: dữ liệu THẬT theo yêu cầu "Dữ liệu tối thiểu" (mục 1.11)
 const USERS = [
-  // 1. Bản thân ở vị trí đầu tiên (super-admin)
   {
     email: process.env.SEED_EMAIL || "admin@example.com",
     fullName: process.env.SEED_NAME || "Admin",
