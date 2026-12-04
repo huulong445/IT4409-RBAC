@@ -75,28 +75,28 @@ const USERS = [
 
   {
     email: "gv.admin@hust.edu.vn",
-    fullName: "Giang Vien Admin",
+    fullName: "Giảng Viên Admin",
     phone: "+84900000001",
     password: "GvAdmin@2026!",
     roles: ["super-admin"],
   },
   {
     email: "gv.manager@hust.edu.vn",
-    fullName: "Giang Vien Manager",
+    fullName: "Giảng Viên Manager",
     phone: "+84900000002",
     password: "GvManager@2026!",
     roles: ["user-manager"],
   },
   {
     email: "gv.auditor@hust.edu.vn",
-    fullName: "Giang Vien Auditor",
+    fullName: "Giảng Viên Auditor",
     phone: "+84900000003",
     password: "GvAuditor@2026!",
     roles: ["auditor"],
   },
   {
     email: "gv.member@hust.edu.vn",
-    fullName: "Giang Vien Member",
+    fullName: "Giảng Viên Member",
     phone: "+84900000004",
     password: "GvMember@2026!",
     roles: ["member"],
