@@ -1,5 +1,5 @@
 const { useState, useEffect, useCallback, useRef } = React;
-const API_BASE = "https://it4409-rbac-jncu.onrender.com/";
+const API_BASE = "https://it4409-rbac-jncu.onrender.com/api/v1";
 const TOKEN_KEY = "rbac_token";
 const getToken = () => sessionStorage.getItem(TOKEN_KEY);
 const setToken = (t) =>
