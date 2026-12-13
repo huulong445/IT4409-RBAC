@@ -1,6 +1,7 @@
 * {
   box-sizing: border-box;
 }
+
 body {
   margin: 0;
   font-family:
@@ -16,6 +17,7 @@ body {
   font-size: 14px;
   line-height: 1.5;
 }
+
 .container {
   max-width: 1120px;
   margin: 24px auto;
@@ -24,39 +26,44 @@ body {
   border-radius: 8px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
-.container.narrow {
-  max-width: 420px;
-  margin-top: 80px;
-}
+
+.container.narrow,
 .container:has(.login) {
   max-width: 420px;
   margin-top: 80px;
 }
+
 h1 {
   margin: 0 0 6px;
   font-size: 22px;
 }
+
 h2 {
   margin: 0 0 12px;
   font-size: 18px;
 }
+
 h3 {
   margin: 0 0 12px;
   font-size: 17px;
 }
+
 code {
   background: #f1f3f5;
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 13px;
 }
+
 label {
   display: block;
   font-weight: 600;
   margin-top: 12px;
   margin-bottom: 4px;
 }
-input,
+
+/* Chỉ kéo rộng 100% cho input nhập liệu, KHÔNG áp dụng cho checkbox/radio */
+input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
   width: 100%;
@@ -67,13 +74,23 @@ textarea {
   font-family: inherit;
   background: #fff;
 }
-input:focus,
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
 select:focus,
 textarea:focus {
   outline: none;
   border-color: #4caf50;
   box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.15);
 }
+
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
 button {
   padding: 7px 14px;
   border: 1px solid #d0d7de;
@@ -87,25 +104,31 @@ button {
     background 0.15s,
     border-color 0.15s;
 }
+
 button:hover:not(:disabled) {
   background: #f3f4f6;
 }
+
 button.primary {
   background: #4caf50;
   color: #fff;
   border-color: #4caf50;
 }
+
 button.primary:hover:not(:disabled) {
   background: #43a047;
 }
+
 button.danger {
   background: #e53935;
   color: #fff;
   border-color: #e53935;
 }
+
 button.danger:hover:not(:disabled) {
   background: #d32f2f;
 }
+
 button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -119,26 +142,77 @@ button:disabled {
   flex-wrap: wrap;
   margin-bottom: 16px;
 }
+
 .muted {
   color: #666;
-  font-size: 14px;
+  font-size: 13px;
 }
+
 .tabs {
   display: flex;
-  gap: 4px;
+  gap: 6px;
   border-bottom: 2px solid #eee;
+  padding-bottom: 8px;
   margin-bottom: 16px;
 }
+
 .tabs button.active {
   background: #4caf50;
   color: #fff;
+  border-color: #4caf50;
 }
+
+/* Toolbar tìm kiếm & bộ lọc */
 .toolbar {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.toolbar select {
+  width: auto;
+  min-width: 170px;
+}
+
+/* Bảng dữ liệu */
+table {
+  width: 100%;
+  border-collapse: collapse;
   margin-bottom: 12px;
 }
+
+th,
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #374151;
+}
+
+tr:hover td {
+  background: #f9fafb;
+}
+
+td button {
+  margin-right: 4px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+/* Badge */
 .badge {
   display: inline-block;
   padding: 2px 8px;
@@ -148,37 +222,126 @@ button:disabled {
   background: #e3f2fd;
   color: #1565c0;
 }
+
 .badge.locked {
   background: #ffebee;
   color: #c62828;
 }
+
 .badge.active {
   background: #e8f5e9;
   color: #2e7d32;
 }
+
 .badge.system {
   background: #fff3e0;
   color: #e65100;
 }
-button.primary {
-  background: #4caf50;
-  color: #fff;
+
+/* Modal (dùng chung cho UserModal, RoleAssignModal, RoleModal) */
+.modal-overlay,
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 999;
 }
-button.danger {
-  background: #e53935;
-  color: #fff;
+
+.modal-content,
+.modal {
+  background: #fff;
+  padding: 20px 24px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+
+.form-group {
+  margin-bottom: 12px;
 }
-.check {
+
+.error-text,
+.error {
+  color: #c62828;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* Danh sách checkbox trong modal */
+.checkbox-list {
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid #d0d7de;
+  border-radius: 5px;
+  padding: 10px 12px;
+  background: #fafbfc;
+}
+
+.check,
+.checkbox-item {
   display: flex;
   align-items: flex-start;
   gap: 8px;
   font-weight: normal;
   margin-top: 6px;
+  margin-bottom: 4px;
+  cursor: pointer;
 }
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+/* Phân trang */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination-controls select {
+  width: auto;
+}
+
+/* Trang Hồ sơ */
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 16px 20px;
+  background: #fff;
+}
+
+.profile-row {
+  padding: 6px 0;
+  border-bottom: 1px dashed #eee;
+}
+
+.profile-row:last-child {
+  border-bottom: none;
+}
+
+/* Thông báo Toast */
 .toast {
   position: fixed;
   right: 16px;
@@ -187,10 +350,14 @@ button:disabled {
   border-radius: 6px;
   color: #fff;
   max-width: 360px;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
+
 .toast.success {
   background: #2e7d32;
 }
+
 .toast.error {
   background: #c62828;
 }
