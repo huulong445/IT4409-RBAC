@@ -16,9 +16,11 @@ body {
   color: #222;
   font-size: 14px;
   line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
 }
 
 .container {
+  width: calc(100% - 32px);
   max-width: 1120px;
   margin: 24px auto;
   padding: 20px;
@@ -53,6 +55,7 @@ code {
   padding: 2px 6px;
   border-radius: 4px;
   font-size: 13px;
+  word-break: break-all;
 }
 
 label {
@@ -62,7 +65,6 @@ label {
   margin-bottom: 4px;
 }
 
-/* Chỉ kéo rộng 100% cho input nhập liệu, KHÔNG áp dụng cho checkbox/radio */
 input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
@@ -86,7 +88,7 @@ textarea:focus {
 input[type="checkbox"] {
   width: 16px;
   height: 16px;
-  margin: 2px 0 0;
+  margin: 3px 0 0;
   flex-shrink: 0;
   cursor: pointer;
 }
@@ -100,6 +102,7 @@ button {
   cursor: pointer;
   font-size: 14px;
   font-family: inherit;
+  white-space: nowrap;
   transition:
     background 0.15s,
     border-color 0.15s;
@@ -148,12 +151,15 @@ button:disabled {
   font-size: 13px;
 }
 
+/* Tabs: vuốt ngang mượt trên mobile */
 .tabs {
   display: flex;
   gap: 6px;
   border-bottom: 2px solid #eee;
   padding-bottom: 8px;
   margin-bottom: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .tabs button.active {
@@ -172,8 +178,7 @@ button:disabled {
 }
 
 .toolbar input {
-  flex: 1;
-  min-width: 220px;
+  flex: 1 1 220px;
 }
 
 .toolbar select {
@@ -181,7 +186,14 @@ button:disabled {
   min-width: 170px;
 }
 
-/* Bảng dữ liệu */
+/* Bảng dữ liệu: bọc cuộn ngang để không phá layout trên màn hình nhỏ */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 12px;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -200,6 +212,7 @@ th {
   background: #f8fafc;
   font-weight: 600;
   color: #374151;
+  white-space: nowrap;
 }
 
 tr:hover td {
@@ -207,7 +220,7 @@ tr:hover td {
 }
 
 td button {
-  margin-right: 4px;
+  margin: 2px 4px 2px 0;
   padding: 4px 10px;
   font-size: 13px;
 }
@@ -221,6 +234,7 @@ td button {
   font-size: 12px;
   background: #e3f2fd;
   color: #1565c0;
+  white-space: nowrap;
 }
 
 .badge.locked {
@@ -238,7 +252,7 @@ td button {
   color: #e65100;
 }
 
-/* Modal (dùng chung cho UserModal, RoleAssignModal, RoleModal) */
+/* Modal */
 .modal-overlay,
 .modal-backdrop {
   position: fixed;
@@ -259,6 +273,7 @@ td button {
   width: 100%;
   max-width: 540px;
   max-height: 90vh;
+  max-height: 90dvh;
   overflow-y: auto;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
@@ -295,6 +310,13 @@ td button {
   cursor: pointer;
 }
 
+.check span,
+.checkbox-item span {
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+}
+
 .modal-actions {
   display: flex;
   justify-content: flex-end;
@@ -317,6 +339,7 @@ td button {
 .pagination-controls {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
 }
 
@@ -333,8 +356,9 @@ td button {
 }
 
 .profile-row {
-  padding: 6px 0;
+  padding: 8px 0;
   border-bottom: 1px dashed #eee;
+  word-break: break-word;
 }
 
 .profile-row:last-child {
@@ -360,4 +384,110 @@ td button {
 
 .toast.error {
   background: #c62828;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet & Mobile ngang (<= 768px) */
+@media (max-width: 768px) {
+  .container {
+    width: calc(100% - 20px);
+    margin: 12px auto;
+    padding: 14px;
+  }
+
+  .container.narrow,
+  .container:has(.login) {
+    margin-top: 32px;
+  }
+
+  .toolbar input,
+  .toolbar select,
+  .toolbar button {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Tự cho phép bảng cuộn ngang trên màn hình vừa và nhỏ */
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  th,
+  td {
+    padding: 8px 10px;
+  }
+
+  .pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pagination-controls {
+    justify-content: space-between;
+  }
+}
+
+/* Mobile nhỏ (<= 480px) */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 19px;
+  }
+
+  h2 {
+    font-size: 16px;
+  }
+
+  .header {
+    align-items: stretch;
+  }
+
+  .header > div:last-child,
+  .header > button {
+    width: 100%;
+  }
+
+  /* Tránh iOS tự zoom khi focus input có font < 16px */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  /* Modal trượt gọn sát đáy (bottom sheet) dễ thao tác bằng ngón tay */
+  .modal-overlay,
+  .modal-backdrop {
+    padding: 0;
+    align-items: flex-end;
+  }
+
+  .modal-content,
+  .modal {
+    padding: 16px;
+    border-radius: 12px 12px 0 0;
+    max-height: 92dvh;
+  }
+
+  .checkbox-list {
+    max-height: 200px;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions button {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .toast {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
 }
